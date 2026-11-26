@@ -11,6 +11,7 @@ import { initMarquee } from './modules/marquee';
 import { initFaq } from './modules/faq';
 import { initTimeline } from './modules/timeline';
 import { initForms } from './modules/form';
+import { initConsent } from './modules/consent';
 import { initFilters, initMaps, initPrefetch, initScrollEffects, initTracking } from './modules/misc';
 
 const boot = (): void => {
@@ -27,6 +28,7 @@ const boot = (): void => {
   initScrollEffects();
   initTracking();
   initPrefetch();
+  initConsent();
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });

@@ -322,3 +322,11 @@ test('sem post nenhum, /blog/ leva a /imprensa-e-eventos/ com 302 (temporário: 
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('location'), '/imprensa-e-eventos/');
 });
+
+test('aviso de cookies: o modelo do blog traz o aviso e o GTM só é injetado sem recusa guardada', { skip: !existsSync(MODELO_REAL) }, () => {
+  assert.match(modelo, /data-cookie-notice[^>]*hidden/);
+  assert.match(modelo, /data-cookie-accept>Aceitar</);
+  assert.match(modelo, /data-cookie-deny>Recusar</);
+  assert.match(modelo, /getItem\('ground-cookie-consent'\)==='denied'/);
+  assert.match(modelo, /localhost\|127/); // a guarda do ambiente de desenvolvimento continua
+});

@@ -398,3 +398,37 @@ body.menu-open .wa-float { transform: translateY(140%); }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 22px calc(60px + max(18px, env(safe-area-inset-bottom)) + 14px); border-top: 1px solid rgb(255 255 255 / 0.08); font-size: var(--fs-xs); }
 @media (max-width: 960px) { .site-footer__top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .site-footer__top { grid-template-columns: 1fr; gap: 36px; } }
+
+/* ---------------------------- Aviso de cookies --------------------------- */
+.cookie-notice {
+  position: fixed; left: max(18px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 85;
+  width: min(27rem, calc(100% - 36px));
+  display: grid; gap: 14px; padding: 18px 20px;
+  background: var(--navy-900); color: #c9d9df;
+  border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--r-m);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-s); line-height: 1.5;
+  opacity: 0; transform: translateY(16px);
+}
+.cookie-notice[hidden] { display: none; }
+.cookie-notice.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-notice { transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
+}
+.cookie-notice__text { margin: 0; }
+.cookie-notice__text a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.cookie-notice__text a:hover { color: var(--teal-300); }
+.cookie-notice__actions { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.cookie-notice__accept { min-height: 44px; padding: 0 26px; border: 0; cursor: pointer; font-family: inherit; }
+.cookie-notice__deny {
+  min-height: 40px; padding: 0 6px; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); color: #a9c0c9;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.cookie-notice__deny:hover { color: var(--white); }
+body.menu-open .cookie-notice { opacity: 0; transform: translateY(16px); pointer-events: none; }
+/* Celular: faixa larga embaixo; o WhatsApp flutuante sobe para ficar acima do aviso */
+@media (max-width: 640px) {
+  .cookie-notice { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; padding: 14px 16px; gap: 10px; }
+  body.has-cookie-notice .wa-float { bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--cookie-h, 0px) + 12px); transition: transform 0.6s var(--ease-out), gap 0.4s var(--ease-out), background 0.2s, bottom 0.4s var(--ease-out); }
+}
